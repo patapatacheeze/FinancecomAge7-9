@@ -1,0 +1,654 @@
+# FinancecomAge7-9
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Competency - ประถมศึกษาตอนต้น</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --light-blue: #eff6ff;
+            --primary-green: #059669;
+            --light-green: #ecfdf5;
+            --primary-gold: #d97706;
+            --light-gold: #fef3c7;
+            --text-dark: #1e293b;
+            --text-gray: #475569;
+            --white: #ffffff;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #f8fafc;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+
+        /* 1. Header */
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary-blue), #3b82f6);
+            color: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .header-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-icon svg {
+            width: 45px;
+            height: 45px;
+            fill: var(--primary-green);
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .en-title {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .age-badge {
+            display: inline-block;
+            background: var(--primary-gold);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* 2. Financial Characteristics Card */
+        .char-card {
+            background: var(--white);
+            border-left: 6px solid var(--primary-gold);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .char-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .char-item {
+            background: var(--light-gold);
+            padding: 1.2rem;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(217, 119, 6, 0.2);
+            transition: var(--transition);
+        }
+
+        .char-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .char-item h4 {
+            color: var(--primary-gold);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* 3. K-S-A Interactive Tabs */
+        .ksa-section {
+            margin-bottom: 3rem;
+        }
+
+        .tabs-nav {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: var(--white);
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            padding: 0.8rem 2rem;
+            border-radius: 2rem;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            background: var(--light-green);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-green);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .tab-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            display: none;
+            border-top: 4px solid var(--primary-green);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .tab-content li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .tab-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+
+        /* 4. Sub-competency Section */
+        .sub-comp-section {
+            margin-bottom: 3rem;
+        }
+
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .accordion-item {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 1.2rem 1.5rem;
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background: #dbeafe;
+        }
+
+        .accordion-header .icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-header {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .accordion-item.active .icon {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: var(--white);
+        }
+
+        .accordion-content-inner {
+            padding: 1.5rem;
+            color: var(--text-gray);
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* 5. Activity Ideas Section */
+        .activities-section {
+            margin-bottom: 3rem;
+        }
+
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .activity-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border-bottom: 4px solid var(--primary-green);
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .activity-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            background: var(--light-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .activity-icon svg {
+            width: 35px;
+            height: 35px;
+            fill: var(--primary-green);
+        }
+
+        .activity-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* 6. Key Message Banner */
+        .key-message {
+            background: linear-gradient(to right, var(--primary-green), #10b981);
+            color: var(--white);
+            text-align: center;
+            padding: 2.5rem 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .key-message p {
+            font-size: 1.3rem;
+            font-weight: 500;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .key-message::after {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 10rem;
+            color: rgba(255,255,255,0.1);
+            font-family: serif;
+            z-index: 0;
+            line-height: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { padding: 1.5rem; }
+            h1 { font-size: 1.5rem; }
+            .tabs-nav { flex-direction: column; }
+            .tab-btn { width: 100%; text-align: center; }
+            .key-message p { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- 1. Header -->
+        <header class="fade-in">
+            <div class="header-icon">
+                <!-- Piggy Bank SVG -->
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 14V11H17V14H19ZM16 7H13.62C13.86 6.43 14 5.8 14 5C14 3.9 13.1 3 12 3C10.9 3 10 3.9 10 5C10 5.8 10.14 6.43 10.38 7H8C4.69 7 2 9.69 2 13V15H4V19H7V15H17V19H20V15H22V13C22 9.69 19.31 7 16 7ZM10.5 5.5C10.5 4.67 11.17 4 12 4C12.83 4 13.5 4.67 13.5 5.5C13.5 6.33 12.83 7 12 7C11.17 7 10.5 6.33 10.5 5.5ZM20 13H4V11C4 8.79 5.79 7 8 7H16C18.21 7 20 8.79 20 11V13Z"/>
+                    <circle cx="15.5" cy="11.5" r="1.5"/>
+                </svg>
+            </div>
+            <h1>กรอบสมรรถนะทางการเงินเพื่อการศึกษาและการเรียนรู้</h1>
+            <div class="en-title">Financial Competency Framework</div>
+            <div class="age-badge">ช่วงวัย: ประถมศึกษาตอนต้น (อายุ 7 - 9 ปี)</div>
+        </header>
+
+        <!-- 2. Financial Characteristics Card -->
+        <section id="characteristics" class="char-card fade-in delay-1">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24"><path d="M12 2L2 22H22L12 2ZM12 6.18L18.42 19H5.58L12 6.18ZM11 16H13V18H11V16ZM11 10H13V14H11V10Z"/></svg>
+                คุณลักษณะทางการเงินตามช่วงวัย (Financial Characteristics)
+            </h2>
+            <p style="margin-bottom: 1.5rem; color: var(--text-gray);">
+                เด็กในวัยนี้เริ่มมีประสบการณ์การใช้เงินมากขึ้น แม้จะยังไม่สูงมากนัก แต่เริ่มมีความเข้าใจพื้นฐานทางด้านการเงินทั้งในมิติมูลค่าและรูปแบบ
+            </p>
+            <div class="char-grid">
+                <div class="char-item">
+                    <h4>การประยุกต์ใช้ทักษะพื้นฐาน</h4>
+                    <p>นำความรู้คณิตศาสตร์มาใช้ นับเงิน ทอนเงิน เรียงลำดับมูลค่า คำนวณราคาและเปรียบเทียบสินค้าได้</p>
+                </div>
+                <div class="char-item">
+                    <h4>เข้าใจแหล่งที่มาของเงิน</h4>
+                    <p>เข้าใจว่ารายได้มาจากการทำงานหรือทำหน้าที่อย่างมีความรับผิดชอบ และเริ่มเรียนรู้การจดบันทึกรายรับ-รายจ่าย</p>
+                </div>
+                <div class="char-item">
+                    <h4>การตระหนักถึงคุณค่า</h4>
+                    <p>เห็นความสำคัญของการออมเงิน รับผิดชอบต่อทรัพย์สินตนเอง และรู้สิทธิในการเคารพทรัพย์สินของผู้อื่น</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. K-S-A Interactive Tabs -->
+        <section id="ksa" class="ksa-section fade-in delay-2">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24"><path d="M12 3L1 9L5 11.18V17.18L12 21L19 17.18V11.18L21 10.09V17H23V9L12 3ZM18.82 9L12 12.72L5.18 9L12 5.28L18.82 9ZM17 15.99L12 18.72L7 15.99V12.27L12 15L17 12.27V15.99Z"/></svg>
+                องค์ประกอบสมรรถนะ (K-S-A)
+            </h2>
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="openTab(event, 'knowledge')">ความรู้ (Knowledge)</button>
+                <button class="tab-btn" onclick="openTab(event, 'skills')">ทักษะ (Skills)</button>
+                <button class="tab-btn" onclick="openTab(event, 'attitudes')">ทัศนคติ (Attitudes)</button>
+            </div>
+
+            <div id="knowledge" class="tab-content active">
+                <ul>
+                    <li>เข้าใจบทบาทหน้าที่ของเงินในชีวิตจริงและมิติมูลค่าของเงิน</li>
+                    <li>ตระหนักว่ารายได้มาจากการทำงานหรือการประกอบอาชีพที่สุจริต</li>
+                    <li>เข้าใจความแตกต่างระหว่าง สิ่งที่เป็นความจำเป็น (Need) และ สิ่งที่เป็นความต้องการ (Want)</li>
+                    <li>มีความเข้าใจเบื้องต้นเกี่ยวกับวิธีการดูแลรักษาของใช้รอบตัวซึ่งมีมูลค่า</li>
+                </ul>
+            </div>
+
+            <div id="skills" class="tab-content">
+                <ul>
+                    <li>สามารถนับเงิน ทอนเงิน และเรียงลำดับมูลค่าของเงินได้ถูกต้อง</li>
+                    <li>เปรียบเทียบราคาสินค้าที่คล้ายกันก่อนตัดสินใจซื้อ</li>
+                    <li>จัดสรรเงินที่มีอยู่ให้เพียงพอกับสิ่งจำเป็น และมีทักษะการตั้งเป้าหมายในการออม</li>
+                    <li>เรียนรู้วิธีการจดบันทึกรายรับ-รายจ่ายเบื้องต้น</li>
+                    <li>ตรวจสอบความถูกต้องของข้อมูลการเงินเบื้องต้น เช่น การตรวจเงินทอนหรือใบเสร็จ</li>
+                </ul>
+            </div>
+
+            <div id="attitudes" class="tab-content">
+                <ul>
+                    <li>เห็นความสำคัญของการออมเงินและเลือกวิธีออมที่เหมาะสมกับตนเอง</li>
+                    <li>รู้จักยับยั้งชั่งใจในสิ่งที่เป็นเพียงความต้องการ (Want)</li>
+                    <li>มีความรับผิดชอบต่อทรัพย์สินของตนเอง</li>
+                    <li>เคารพสิทธิและทรัพย์สินของผู้อื่น (ปฏิบัติตามกฎกติกา เช่น การไม่หยิบฉวยของผู้อื่น)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 4. Sub-competency Section (Accordion) -->
+        <section id="sub-comp" class="sub-comp-section fade-in delay-3">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V5H19V19ZM17 12H13V8H11V12H7V14H11V18H13V14H17V12Z"/></svg>
+                สมรรถนะหลักด้านการเงิน (คลิกเพื่อดูรายละเอียด)
+            </h2>
+            <div class="accordion">
+                
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>1. ด้านรายได้และมูลค่าของเงิน</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            เข้าใจบทบาทหน้าที่ของเงินในชีวิตจริง และตระหนักว่ารายได้มาจากการประกอบอาชีพที่สุจริต
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>2. ด้านการบริหารการใช้จ่าย</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            สามารถจัดสรรเงินที่มีอยู่ให้เพียงพอกับสิ่งที่เป็นความจำเป็น (Need) และรู้จักยับยั้งชั่งใจในสิ่งที่เป็นความต้องการ (Want) รวมถึงเริ่มเปรียบเทียบราคาสินค้าก่อนตัดสินใจซื้อ
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>3. ด้านการออม</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            พัฒนาจากการออมเพื่อเก็บรักษาไปสู่การ "ตั้งเป้าหมายในการออม" และสามารถเลือกวิธีออมที่เหมาะสมกับตนเองได้
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>4. ด้านการจัดการความเสี่ยงและสิทธิ</span>
+                        <span class="icon">+</span>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            เรียนรู้วิธีดูแลรักษาของใช้รอบตัวเพราะเป็นสิ่งที่มีมูลค่า รวมถึงการปฏิบัติตามกฎกติกาการอยู่ร่วมกัน เช่น การไม่หยิบฉวยของผู้อื่น และการตรวจสอบความถูกต้องของข้อมูลการเงินเบื้องต้น (เช่น เงินทอน ใบเสร็จ)
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. Activity Ideas Section -->
+        <section id="activities" class="activities-section fade-in delay-4">
+            <h2 class="section-title" style="justify-content: center; text-align: center;">
+                แนวทางการจัดการเรียนรู้ (ประสบการณ์ตรง)
+            </h2>
+            <div class="activity-grid">
+                
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <!-- Book SVG -->
+                        <svg viewBox="0 0 24 24"><path d="M21 5C19.89 4.65 18.67 4.5 17.5 4.5C15.55 4.5 13.45 4.9 12 6C10.55 4.9 8.45 4.5 6.5 4.5C4.55 4.5 2.45 4.9 1 6V20.65C1 20.9 1.25 21.15 1.5 21.15C1.6 21.15 1.65 21.1 1.75 21.1C3.1 20.45 5.05 20 6.5 20C8.45 20 10.55 20.4 12 21.5C13.35 20.65 15.8 20 17.5 20C19.15 20 20.85 20.3 22.25 21.05C22.35 21.1 22.4 21.1 22.5 21.1C22.75 21.1 23 20.85 23 20.6V6C22.4 5.55 21.75 5.25 21 5ZM21 18.5C19.9 18.15 18.7 18 17.5 18C15.8 18 13.35 18.65 12 19.5V8C13.35 7.15 15.8 6.5 17.5 6.5C18.7 6.5 19.9 6.65 21 7V18.5Z"/></svg>
+                    </div>
+                    <h3>การบูรณาการกับชีวิตประจำวัน</h3>
+                    <p>ใช้กิจกรรมแบบบูรณาการร่วมกับวิชาคณิตศาสตร์ (การคำนวณ), ภาษาไทย (การจดบันทึก), และสังคมศึกษา (เรื่องอาชีพ)</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <!-- Store SVG -->
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4V6H20V4ZM21 14V12L20 7H4L3 12V14H4V20H10V14H14V20H20V14H21ZM18 18H16V14H8V18H6V12.06L6.96 8H17.04L18 12.06V18Z"/></svg>
+                    </div>
+                    <h3>กิจกรรมร้านค้าจำลอง</h3>
+                    <p>จัดร้านค้าจำลองในห้องเรียน ให้เด็กฝึกบทบาทสมมติเป็นผู้ซื้อ-ผู้ขาย ฝึกจัดสรรและทอนเงินในสถานการณ์ใกล้เคียงความจริง</p>
+                </div>
+
+                <div class="activity-card">
+                    <div class="activity-icon">
+                        <!-- Chat/Reflection SVG -->
+                        <svg viewBox="0 0 24 24"><path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2ZM20 16H5.17L4 17.17V4H20V16ZM11 5H13V9H11V5ZM11 11H13V13H11V11Z"/></svg>
+                    </div>
+                    <h3>การสะท้อนความคิด (Reflection)</h3>
+                    <p>ส่งเสริมให้เด็กเล่าเรื่องราวการออม หรือการใช้เงินของตนเองผ่านคำถามง่ายๆ เพื่อสร้างความตระหนักรู้ในพฤติกรรมทางการเงิน</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 6. Key Message Banner -->
+        <footer class="key-message fade-in delay-4">
+            <p>
+                "ประถมศึกษาตอนต้น คือช่วงเวลาแห่งการ <strong>บ่มเพาะนิสัยและทักษะปฏิบัติ</strong> 
+                โดยเปลี่ยนจากความรู้ในตำราเป็นการฝึกวินัยและสิทธิหน้าที่ผ่านกิจกรรมที่สนุกสนาน 
+                เพื่อเป็นฐานในการรับมือกับความซับซ้อนทางการเงินในอนาคต"
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Tab Functionality
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            
+            // Hide all tab content
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            
+            // Remove active class from all buttons
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            
+            // Show current tab and add active class to button
+            var activeTab = document.getElementById(tabName);
+            activeTab.style.display = "block";
+            
+            // Small delay to trigger animation
+            setTimeout(function() {
+                activeTab.classList.add("active");
+            }, 10);
+            
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Accordion Functionality
+        function toggleAccordion(element) {
+            var item = element.parentElement;
+            var content = element.nextElementSibling;
+            var icon = element.querySelector('.icon');
+            
+            // If clicking an already open item, close it
+            if (item.classList.contains('active')) {
+                item.classList.remove('active');
+                content.style.maxHeight = null;
+                icon.textContent = '+';
+            } else {
+                // Optional: Close other open items (uncomment if you want only 1 open at a time)
+                // var allItems = document.querySelectorAll('.accordion-item');
+                // allItems.forEach(function(el) {
+                //     el.classList.remove('active');
+                //     el.querySelector('.accordion-content').style.maxHeight = null;
+                //     el.querySelector('.icon').textContent = '+';
+                // });
+                
+                // Open clicked item
+                item.classList.add('active');
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.textContent = '×';
+            }
+        }
+    </script>
+</body>
+</html>
